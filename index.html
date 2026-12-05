@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A student digital portfolio explaining the fundamentals of cryptography and encryption.">
+<title>Encryption Fundamentals | Digital Portfolio</title>
+<style>
+:root{--bg:#071426;--panel:#10233c;--panel2:#142c49;--ink:#edf5ff;--muted:#a9bdd4;--cyan:#55d6e8;--blue:#4b8cff;--line:rgba(180,210,240,.16);--white:#fff}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,20,38,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navwrap{max-width:1120px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{font-weight:800;letter-spacing:.04em}.brand span{color:var(--cyan)}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.links a:hover{color:var(--cyan)}
+.hero{max-width:1120px;margin:auto;padding:92px 22px 80px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.98;letter-spacing:-.055em;margin:18px 0}
+h1 span{color:var(--cyan)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:650px}
+.btn{display:inline-block;margin-top:22px;padding:12px 20px;border-radius:999px;background:var(--cyan);color:#061627;font-weight:800}
+.visual{min-height:300px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 50% 40%,#1c4771 0,#10243e 46%,#0b192c 75%);display:grid;place-items:center;position:relative;overflow:hidden}
+.lock{width:130px;height:130px;border:3px solid var(--cyan);border-radius:28px;display:grid;place-items:center;box-shadow:0 0 60px #55d6e855;transform:rotate(-7deg)}
+.lock svg{width:74px;stroke:var(--cyan);fill:none;stroke-width:2.5}
+.orbit{position:absolute;border:1px solid #55d6e866;border-radius:50%;width:230px;height:230px}
+.orbit.two{width:310px;height:310px;border-style:dashed;opacity:.55}
+.float{position:absolute;background:#183958;border:1px solid #55d6e866;padding:8px 12px;border-radius:12px;color:#c9f8ff;font-size:.8rem}
+.f1{top:18%;left:10%}.f2{right:8%;top:25%}.f3{bottom:15%;left:24%}
+section{padding:76px 22px;border-top:1px solid var(--line)}
+.container{max-width:1120px;margin:auto}
+.kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:10px 0 16px;letter-spacing:-.035em}
+.intro{color:var(--muted);max-width:720px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .num{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.1em}
+.card h3{margin:8px 0;font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.callout{border-left:3px solid var(--cyan);padding:14px 18px;background:#0d2036;border-radius:0 12px 12px 0;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare .card{padding:28px}
+.tag{display:inline-block;border:1px solid #55d6e866;color:var(--cyan);border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;margin-bottom:10px}
+.flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}
+.flow span{padding:13px 17px;border-radius:12px;background:#183958;border:1px solid #55d6e866;font-weight:700}
+.flow b{color:var(--cyan);font-size:1.3rem}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{counter-increment:step;background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:16px}
+.step:before{content:"0" counter(step);display:block;color:var(--cyan);font-weight:900;font-size:1.3rem;margin-bottom:8px}
+.step p{color:var(--muted);margin:6px 0 0}
+footer{padding:40px 22px;background:#050e1b;border-top:1px solid var(--line);color:var(--muted)}
+.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.small{font-size:.86rem}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.grid{grid-template-columns:repeat(2,1fr)}.links{gap:10px}}
+@media(max-width:560px){.links{display:none}.grid,.two,.compare,.steps{grid-template-columns:1fr}.hero{padding-top:52px}.visual{min-height:260px}}
+
+.profile-visual{padding:22px;background:radial-gradient(circle at 50% 35%,#214d72 0,#10243e 55%,#0b192c 100%)}
+.profile-card{width:min(100%,330px);overflow:hidden;border:1px solid #55d6e899;border-radius:24px;background:#0b1a2d;box-shadow:0 18px 60px #0008;position:relative;z-index:1}
+.profile-photo{display:block;width:100%;height:355px;object-fit:cover;object-position:center 28%}
+.profile-caption{padding:18px 20px 20px;text-align:left}
+.profile-label{font-size:.68rem;letter-spacing:.18em;font-weight:800;color:var(--cyan)}
+.profile-name{font-size:1.35rem;font-weight:850;line-height:1.25;margin-top:6px}
+.profile-block{display:inline-block;margin-top:10px;border:1px solid #55d6e866;border-radius:999px;padding:4px 12px;color:#c9f8ff;font-size:.82rem;font-weight:750}
+\n</style>
+</head>
+<body>
+<nav><div class="navwrap"><a class="brand" href="#top">CRYPT<span>O</span> / PORTFOLIO</a><div class="links"><a href="#principles">Principles</a><a href="#hash">Hashing</a><a href="#ciphers">Ciphers</a><a href="#internet">Internet</a><a href="#certificates">Certificates</a></div></div></nav>
+<header class="hero" id="top">
+ <div><div class="eyebrow">Digital Portfolio · Personal IT Security</div>
+ <h1>Encryption<br><span>Fundamentals.</span></h1>
+ <p class="lead">An introduction to cryptography: how information is protected, verified, and shared securely in the digital world.</p>
+ <a class="btn" href="#principles">Explore the topics ↓</a></div>
+ <div class="visual profile-visual" aria-label="Student profile portrait">
+  <div class="profile-card">
+   <img src="profile.jpg" alt="Portrait of Habibiy C. Yasin" class="profile-photo">
+   <div class="profile-caption">
+    <div class="profile-label">STUDENT PORTFOLIO</div>
+    <div class="profile-name">Habibiy C. Yasin</div>
+    <div class="profile-block">3BSIT-6</div>
+   </div>
+  </div>
+ </div>
+</header>
+<section id="principles"><div class="container"><div class="kicker">01 / Foundations</div><h2>Principles of cryptography</h2><p class="intro">Cryptography uses techniques and algorithms to protect information. The presentation highlights four important goals:</p>
+<div class="grid">
+ <article class="card"><div class="num">01</div><h3>Encryption</h3><p>Converts readable data into unreadable ciphertext so unauthorized people cannot understand it.</p></article>
+ <article class="card"><div class="num">02</div><h3>Authentication</h3><p>Verifies the identity of users or systems before access or communication is trusted.</p></article>
+ <article class="card"><div class="num">03</div><h3>Integrity</h3><p>Helps ensure that data remains unaltered during storage or transmission.</p></article>
+ <article class="card"><div class="num">04</div><h3>Non-repudiation</h3><p>Provides evidence that helps prevent a party from denying an action or message.</p></article>
+</div></div></section>
+<section id="hash"><div class="container"><div class="kicker">02 / One-way processing</div><h2>Hash functions</h2><p class="intro">A hash function processes input data and produces a fixed-length value called a hash digest. The presentation uses SHA-256 as an example.</p>
+<div class="flow"><span>Plain text / input</span><b>→</b><span>Hash function</span><b>→</b><span>Unique digest</span></div>
+<div class="two"><div class="card"><h3>One-way algorithm</h3><p>A hash is designed to be computationally impractical to reverse back into the original input.</p></div><div class="card"><h3>Small change, different result</h3><p>Even a minor change to the input can produce a completely different hash digest.</p></div></div>
+</div></section>
+<section id="ciphers"><div class="container"><div class="kicker">03 / Encryption methods</div><h2>Ciphers and algorithms</h2><p class="intro">The material distinguishes symmetric encryption, which uses one shared secret key, from asymmetric encryption, which uses a mathematically linked key pair.</p>
+<div class="compare">
+ <article class="card"><span class="tag">One shared key</span><h3>Symmetric encryption</h3><p>The same secret key is used to encrypt and decrypt information. It is fast and efficient for large volumes of data.</p><p style="margin-top:14px"><strong>Examples in the presentation:</strong> DES, IDEA, AES, and RC cipher family.</p></article>
+ <article class="card"><span class="tag">Public + private key</span><h3>Asymmetric encryption</h3><p>Uses a public key that can be shared and a private key that must be kept secret. The keys work together for encryption or digital signatures.</p><p style="margin-top:14px"><strong>Examples in the presentation:</strong> RSA, DSA, and ECDSA.</p></article>
+</div>
+<div class="two" style="margin-top:18px">
+ <div class="card"><h3>Symmetric algorithms</h3><p><strong>DES:</strong> an older standard with a 56-bit key, now vulnerable to brute-force attacks. <strong>3DES</strong> applies DES three times. <strong>IDEA</strong> uses a 128-bit key and 64-bit blocks. <strong>AES</strong> supports 128-, 192-, and 256-bit keys. The RC family includes stream and block ciphers.</p></div>
+ <div class="card"><h3>Asymmetric algorithms</h3><p><strong>RSA</strong> supports encryption and digital signatures. <strong>DSA</strong> is designed for digital signatures. <strong>ECDSA</strong> is an elliptic-curve alternative that can provide comparable security with smaller keys.</p></div>
+</div>
+</div></section>
+<section id="keyexchange"><div class="container"><div class="kicker">04 / Shared secret</div><h2>Diffie–Hellman key exchange</h2><p class="intro">Diffie–Hellman allows two parties to establish a shared secret over a communication channel without sending the secret key itself.</p>
+<div class="steps"><div class="step"><strong>Choose private values</strong><p>Each party selects a private value and uses it to calculate a public value.</p></div><div class="step"><strong>Exchange public values</strong><p>They share the calculated public values with each other.</p></div><div class="step"><strong>Calculate the shared secret</strong><p>Each side combines the received public value with its own private value to derive the same shared secret.</p></div></div>
+<div class="callout" style="margin-top:22px">The shared secret can then be used with a symmetric encryption algorithm for secured communication.</div>
+</div></section>
+<section id="internet"><div class="container"><div class="kicker">05 / Communication security</div><h2>Encryption across the internet</h2><div class="compare">
+ <article class="card"><span class="tag">Point-to-point security</span><h3>Transport encryption</h3><p>Data is encrypted while traveling between a device and a server. The service provider can decrypt it at the server. HTTPS and TLS are common examples.</p></article>
+ <article class="card"><span class="tag">Ultimate privacy</span><h3>End-to-end encryption</h3><p>Data is encrypted on the sender's device and decrypted only by the intended recipient. Intermediaries and the service provider do not have the keys to read the message.</p></article>
+</div></div></section>
+<section id="certificates"><div class="container"><div class="kicker">06 / Digital trust</div><h2>Certificate authorities and X.509</h2><p class="intro">A Certificate Authority (CA) issues digital certificates to people, systems, and devices after validating identifying information. A certificate connects an identity with a public key.</p>
+<div class="steps"><div class="step"><strong>Applicant creates a CSR</strong><p>The applicant prepares identifying information and a Certificate Signing Request containing the public key.</p></div><div class="step"><strong>CA validates identity</strong><p>The Certificate Authority checks the applicant's identity and request.</p></div><div class="step"><strong>Signed certificate is issued</strong><p>The CA signs the certificate and sends it to the applicant. The CA's signature helps validate authenticity and integrity.</p></div></div>
+<div class="two" style="margin-top:20px"><div class="card"><h3>Trusted Root CAs</h3><p>Root certificate authorities form a trusted starting point in a certificate chain. Devices and browsers use trusted roots to help verify certificates.</p></div><div class="card"><h3>X.509 certificates</h3><p>X.509 is a standard format for digital certificates. The presentation describes certificates as identifying the holder, providing the holder's public key, and carrying the CA's digital signature.</p></div></div>
+<h3 style="margin-top:32px">Requesting an X.509 certificate for a website</h3>
+<div class="steps"><div class="step"><strong>Prepare website information</strong><p>Make sure the website information is correct and determine the needed SSL certificate.</p></div><div class="step"><strong>Choose a Certificate Authority</strong><p>Select the appropriate CA and generate a Certificate Signing Request (CSR).</p></div><div class="step"><strong>Validate and install</strong><p>Submit the CSR, complete CA validation, and install the SSL certificate.</p></div></div>
+</div></section>
+<section><div class="container"><div class="kicker">Conclusion</div><h2>Why encryption matters</h2><p class="intro">Cryptography supports privacy, identity verification, data integrity, and trust. Hash functions, ciphers, key exchange, secure transport, and digital certificates work together to protect information as people use the internet.</p><div class="callout">This portfolio is based on the class presentation <em>Encryption Fundamentals — Part 1: The Principles of Cryptography</em> (Unit 2: Personal IT Security).</div></div></section>
+<footer><div class="foot"><div><strong>Encryption Fundamentals</strong><div class="small">Student Digital Portfolio · Personal IT Security</div></div><div class="small">Prepared by: <strong>Habibiy C. Yasin</strong><br>Block: <strong>3BSIT-6</strong></div></div></footer>
+</body></html>
